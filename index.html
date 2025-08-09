@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LAB TIMER No.29</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@500;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="card__head">
+      <div class="stamp">LAB TIMER</div>
+      <div class="meta">
+        <span>Batch</span><span class="meta__value">No. 29</span>
+        <span>Date</span><span class="meta__value" id="today"></span>
+      </div>
+    </header>
+
+    <section class="display" aria-live="polite" aria-atomic="true">
+      <span id="hours">00</span><span class="colon">:</span>
+      <span id="minutes">00</span><span class="colon">:</span>
+      <span id="seconds">00</span><span class="dot">.</span>
+      <span id="millis">000</span>
+    </section>
+
+    <div class="controls">
+      <button id="startPauseBtn" class="btn btn--ink" aria-label="開始">START</button>
+      <button id="lapBtn" class="btn" disabled aria-label="ラップ">LAP</button>
+      <button id="resetBtn" class="btn" disabled aria-label="リセット">RESET</button>
+      <button id="clearLapsBtn" class="btn btn--subtle" disabled>CLEAR LAPS</button>
+    </div>
+
+    <section class="laps">
+      <h2 class="label">LAPS</h2>
+      <ol id="lapsList" class="laps__list" aria-live="polite"></ol>
+    </section>
+
+    <footer class="note">
+      <span>SPACE: Start/Pause</span>
+      <span>L: Lap</span>
+      <span>R: Reset</span>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+  <script>
+    const d = new Date();
+    const p = n => String(n).padStart(2,'0');
+    document.getElementById('today').textContent =
+      `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+  </script>
+</body>
+</html>
